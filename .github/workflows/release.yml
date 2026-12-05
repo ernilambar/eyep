@@ -44,4 +44,20 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${{ github.ref_name }}" dist/* --notes "${{ github.event.repository.name }} ${{ github.ref_name }}"
+        run: |
+          set -eu
+          version="${GITHUB_REF_NAME#v}"
+          notes="$(npx --yes @nilambar/flatlog@2.1.0 get-release-notes "$version")"
+          [ -n "$notes" ] || { echo "no notes for $version" >&2; exit 1; }
+          # The current tag has no release yet, so the latest release is the
+          # previous one. This skips prereleases and drafts, and is wrong for
+          # backport releases.
+          previous="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name 2>/dev/null || true)"
+          {
+            printf '%s\n' "$notes"
+            if [ -n "$previous" ] && [ "$previous" != "$GITHUB_REF_NAME" ]; then
+              printf '\n**Full Changelog**: %s/%s/compare/%s...%s\n' \
+                "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$previous" "$GITHUB_REF_NAME"
+            fi
+          } > "$RUNNER_TEMP/release-notes.md"
+          gh release create "$GITHUB_REF_NAME" dist/* --notes-file "$RUNNER_TEMP/release-notes.md"
