@@ -61,3 +61,10 @@ jobs:
             fi
           } > "$RUNNER_TEMP/release-notes.md"
           gh release create "$GITHUB_REF_NAME" dist/* --notes-file "$RUNNER_TEMP/release-notes.md"
+
+      - name: Bump Homebrew tap
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+        run: |
+          gh workflow run bump.yml --repo ernilambar/homebrew-tap \
+            -f formula=eyep -f version="${GITHUB_REF_NAME#v}"
