@@ -143,7 +143,9 @@ func TestParseErrors(t *testing.T) {
 		{[]string{"--bogus"}, "Error: Unknown flag --bogus\n\n"},
 		{[]string{"-z"}, "Error: Unknown flag -z\n\n"},
 		{[]string{"-iz"}, "Error: Unknown flag -z\n\n"},
-		{[]string{"--ip-only=1"}, "Error: Unknown flag --ip-only=1\n\n"},
+		{[]string{"--json=maybe"}, "Error: Invalid value \"maybe\" for --json\n\n"},
+		{[]string{"--help=maybe"}, "Error: Invalid value \"maybe\" for --help\n\n"},
+		{[]string{"--bogus", "-h"}, "Error: Unknown flag --bogus\n\n"},
 		{[]string{"1.2.3.4", "5.6.7.8"}, "Error: Unexpected argument 5.6.7.8\n\n"},
 	}
 
@@ -194,6 +196,7 @@ func TestExplicitIPOnlyMakesNoNetworkCall(t *testing.T) {
 		{[]string{"-ij", "8.8.8.8"}, "{\"ip\":\"8.8.8.8\"}\n"},
 		{[]string{"-ij", "0.0.0.0"}, "{\"ip\":\"0.0.0.0\"}\n"},
 		{[]string{"-ij", "255.255.255.255"}, "{\"ip\":\"255.255.255.255\"}\n"},
+		{[]string{"--ip-only=1", "8.8.8.8"}, "8.8.8.8\n"},
 		{[]string{"-ij", "2001:4860:4860::8888"}, "{\"ip\":\"2001:4860:4860::8888\"}\n"},
 		{[]string{"-ij", "::1"}, "{\"ip\":\"::1\"}\n"},
 		{[]string{"-ij", "::ffff:192.168.1.1"}, "{\"ip\":\"::ffff:192.168.1.1\"}\n"},

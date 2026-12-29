@@ -2,13 +2,13 @@
 
 ## Overview
 
-`eyep` is a CLI that inspects geographical and network details for an IP address or the local machine. Core stack: Go (standard library only), tested with `go test`.
+`eyep` is a CLI that inspects geographical and network details for an IP address or the local machine. Core stack: Go with `github.com/spf13/pflag` for flag parsing, tested with `go test`.
 
 ## Setup
 
 - Runtime dependencies: none (single static binary)
 - Build dependency: Go 1.27+
-- No package install; the module has no third-party dependencies
+- One third-party module: `github.com/spf13/pflag` (resolved by the Go module system)
 
 ## Commands
 
@@ -20,7 +20,7 @@
 
 ## Conventions
 
-- **Standard library only** — no third-party modules.
+- **Standard library plus pflag** — the standard library is the default; `github.com/spf13/pflag` is the only allowed third-party module, for POSIX/GNU-style CLI flag parsing in `main.go`. Do not add other dependencies.
 - **gofmt** — tabs for indentation; `gofmt -l .` must print nothing.
 - **Every user-facing error goes to stderr** with a clear message and a non-zero exit code.
 - **Tests use `httptest` and injected backends, never real network calls** — see `runWith` in `main.go` and `testBackend` in `api_test.go`.
