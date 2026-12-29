@@ -135,6 +135,91 @@ func TestVersionAfterPositional(t *testing.T) {
 	}
 }
 
+func TestClusteredFlags(t *testing.T) {
+	tests := []struct {
+		name       string
+		args       []string
+		wantCode   int
+		wantStdout string
+		wantFamily string
+	}{
+		{
+			name:       "ip-only json ipv4",
+			args:       []string{"-ij4", "8.8.8.8"},
+			wantCode:   0,
+			wantStdout: "{\"ip\":\"8.8.8.8\"}\n",
+			wantFamily: "tcp4",
+		},
+		{
+			name:       "ip-only json ipv6",
+			args:       []string{"-ij6", "8.8.8.8"},
+			wantCode:   0,
+			wantStdout: "{\"ip\":\"8.8.8.8\"}\n",
+			wantFamily: "tcp6",
+		},
+		{
+			name:       "ip-only ipv4",
+			args:       []string{"-i4", "8.8.8.8"},
+			wantCode:   0,
+			wantStdout: "8.8.8.8\n",
+			wantFamily: "tcp4",
+		},
+		{
+			name:       "cluster in any order",
+			args:       []string{"-4ji", "8.8.8.8"},
+			wantCode:   0,
+			wantStdout: "{\"ip\":\"8.8.8.8\"}\n",
+			wantFamily: "tcp4",
+		},
+		{
+			name:       "help inside cluster",
+			args:       []string{"-ih"},
+			wantCode:   0,
+			wantStdout: wantUsage,
+		},
+		{
+			name:       "help first in cluster wins",
+			args:       []string{"-ihV"},
+			wantCode:   0,
+			wantStdout: wantUsage,
+		},
+		{
+			name:       "version inside cluster",
+			args:       []string{"-iV"},
+			wantCode:   0,
+			wantStdout: version + "\n",
+		},
+		{
+			name:       "version first in cluster wins",
+			args:       []string{"-Vih"},
+			wantCode:   0,
+			wantStdout: version + "\n",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			stub := &stubBackend{}
+			r := runStubWith(t, stub, tt.args...)
+			if r.code != tt.wantCode {
+				t.Errorf("%v exit = %d, want %d (stderr %q)", tt.args, r.code, tt.wantCode, r.stderr)
+			}
+			if r.stderr != "" {
+				t.Errorf("%v stderr = %q, want empty", tt.args, r.stderr)
+			}
+			if r.stdout != tt.wantStdout {
+				t.Errorf("%v stdout = %q, want %q", tt.args, r.stdout, tt.wantStdout)
+			}
+			if r.family != tt.wantFamily {
+				t.Errorf("%v family = %q, want %q", tt.args, r.family, tt.wantFamily)
+			}
+			if stub.discoverCalls != 0 || stub.lookupCalls != 0 {
+				t.Errorf("%v made network calls: %+v", tt.args, stub)
+			}
+		})
+	}
+}
+
 func TestParseErrors(t *testing.T) {
 	tests := []struct {
 		args []string
@@ -143,6 +228,8 @@ func TestParseErrors(t *testing.T) {
 		{[]string{"--bogus"}, "Error: Unknown flag --bogus\n\n"},
 		{[]string{"-z"}, "Error: Unknown flag -z\n\n"},
 		{[]string{"-iz"}, "Error: Unknown flag -z\n\n"},
+		{[]string{"-v"}, "Error: Unknown flag -v\n\n"},
+		{[]string{"-iv"}, "Error: Unknown flag -v\n\n"},
 		{[]string{"--json=maybe"}, "Error: Invalid value \"maybe\" for --json\n\n"},
 		{[]string{"--help=maybe"}, "Error: Invalid value \"maybe\" for --help\n\n"},
 		{[]string{"--bogus", "-h"}, "Error: Unknown flag --bogus\n\n"},
