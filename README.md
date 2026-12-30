@@ -49,23 +49,6 @@ eyep -ij4               # IP-only, JSON, forced over IPv4
 
 Short flags may be combined, e.g. `-ij4`.
 
-## Requirements
-
-None at runtime — `eyep` is a static binary.
-
-| Platform | Minimum |
-| -------- | ------- |
-| macOS    | 15.0 (Apple Silicon only; Intel builds are not provided) |
-| Linux    | x86_64 or arm64 |
-
-Network calls use a 5 second connect timeout and a 10 second total timeout.
-The lookup uses the free [ip-api.com](https://ip-api.com) endpoint, which is rate
-limited and served over plain HTTP only.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## License
 
 [MIT](LICENSE) © 2026 [Nilambar Sharma](https://www.nilambar.net)
