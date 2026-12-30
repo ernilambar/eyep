@@ -102,13 +102,6 @@ func TestUsageUsesProgramBasename(t *testing.T) {
 	}
 }
 
-func TestHelpInsideCluster(t *testing.T) {
-	r := runStub(t, "-ih")
-	if r.code != 0 || r.stderr != "" || r.stdout != wantUsage {
-		t.Errorf("-ih = %+v, want help on stdout", r)
-	}
-}
-
 func TestHelpStopsParsing(t *testing.T) {
 	r := runStub(t, "-h", "--bogus")
 	if r.code != 0 || r.stdout != wantUsage {
@@ -172,6 +165,20 @@ func TestClusteredFlags(t *testing.T) {
 			wantFamily: "tcp4",
 		},
 		{
+			name:       "last family in cluster wins ipv6",
+			args:       []string{"-i46", "8.8.8.8"},
+			wantCode:   0,
+			wantStdout: "8.8.8.8\n",
+			wantFamily: "tcp6",
+		},
+		{
+			name:       "last family in cluster wins ipv4",
+			args:       []string{"-i64", "8.8.8.8"},
+			wantCode:   0,
+			wantStdout: "8.8.8.8\n",
+			wantFamily: "tcp4",
+		},
+		{
 			name:       "help inside cluster",
 			args:       []string{"-ih"},
 			wantCode:   0,
@@ -180,6 +187,12 @@ func TestClusteredFlags(t *testing.T) {
 		{
 			name:       "help first in cluster wins",
 			args:       []string{"-ihV"},
+			wantCode:   0,
+			wantStdout: wantUsage,
+		},
+		{
+			name:       "help before unknown flag in cluster wins",
+			args:       []string{"-ihz"},
 			wantCode:   0,
 			wantStdout: wantUsage,
 		},
@@ -228,6 +241,7 @@ func TestParseErrors(t *testing.T) {
 		{[]string{"--bogus"}, "Error: Unknown flag --bogus\n\n"},
 		{[]string{"-z"}, "Error: Unknown flag -z\n\n"},
 		{[]string{"-iz"}, "Error: Unknown flag -z\n\n"},
+		{[]string{"-izh"}, "Error: Unknown flag -z\n\n"},
 		{[]string{"-v"}, "Error: Unknown flag -v\n\n"},
 		{[]string{"-iv"}, "Error: Unknown flag -v\n\n"},
 		{[]string{"--json=maybe"}, "Error: Invalid value \"maybe\" for --json\n\n"},
@@ -523,8 +537,6 @@ func TestAddressFamily(t *testing.T) {
 		family string
 	}{
 		{[]string{"-i"}, "tcp4"},
-		{[]string{"-ij4"}, "tcp4"},
-		{[]string{"-ij6"}, "tcp6"},
 		{[]string{"--ipv4", "-i"}, "tcp4"},
 		{[]string{"--ipv6", "-i"}, "tcp6"},
 		{[]string{"-6", "-i"}, "tcp6"},
