@@ -33,7 +33,7 @@ jobs:
         run: go vet ./...
 
       - name: Validate changelog
-        run: npx --yes @nilambar/flatlog validate
+        run: npx --yes @nilambar/flatlog@3.2.0 validate
 
       - name: Test
         run: go test ./...

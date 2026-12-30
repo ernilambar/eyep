@@ -24,14 +24,7 @@ sudo mv eyep /usr/local/bin/
 Replace `eyep` in the download URL with `eyep-linux-arm64` or
 `eyep-darwin-arm64` for other platforms.
 
-**From source** (Go 1.27+):
-
-```sh
-git clone https://github.com/ernilambar/eyep.git
-cd eyep
-go build -o eyep .
-sudo mv eyep /usr/local/bin/
-```
+**From source**: see [CONTRIBUTING.md](CONTRIBUTING.md#development).
 
 ## Usage
 
@@ -65,17 +58,13 @@ None at runtime — `eyep` is a static binary.
 | macOS    | 15.0 (Apple Silicon only; Intel builds are not provided) |
 | Linux    | x86_64 or arm64 |
 
-Building from source needs Go 1.27+.
-
 Network calls use a 5 second connect timeout and a 10 second total timeout.
 The lookup uses the free [ip-api.com](https://ip-api.com) endpoint, which is rate
 limited and served over plain HTTP only.
 
-## Testing
+## Contributing
 
-```sh
-go test ./...
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
