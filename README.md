@@ -24,8 +24,6 @@ sudo mv eyep /usr/local/bin/
 Replace `eyep` in the download URL with `eyep-linux-arm64` or
 `eyep-darwin-arm64` for other platforms.
 
-**From source**: see [CONTRIBUTING.md](CONTRIBUTING.md#development).
-
 ## Usage
 
 ```sh

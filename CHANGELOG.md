@@ -1,6 +1,6 @@
 # Changelog
 
-## X.X.X - YYYY-MM-DD
+## 1.3.0 - 2026-12-30
 - Changed: Dropped Intel macOS builds; macOS 15 on Apple Silicon is now the minimum
 - Changed: Minimum Go version for building from source is 1.27
 - Changed: Boolean flags accept the --flag=value form, e.g. --ip-only=true
