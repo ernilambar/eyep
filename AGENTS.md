@@ -24,7 +24,7 @@
 - **gofmt** — tabs for indentation; `gofmt -l .` must print nothing.
 - **Every user-facing error goes to stderr** with a clear message and a non-zero exit code.
 - **Tests use `httptest` and injected backends, never real network calls** — see `runWith` in `main.go` and `testBackend` in `api_test.go`.
-- **Keep `CHANGELOG.md` current with [flatlog](https://github.com/ernilambar/flatlog)** — `npx @nilambar/flatlog@3.2.0 bullet "Added: ..."` for each user-facing change, `npx @nilambar/flatlog@3.2.0 release <version>` when tagging. Prefixes: `Added:`, `Changed:`, `Fixed:`.
+- **Keep `CHANGELOG.md` current with [flatlog](https://github.com/ernilambar/flatlog)** — `npx @nilambar/flatlog@3.3.0 bullet "Added: ..."` for each user-facing change, `npx @nilambar/flatlog@3.3.0 release <version>` when tagging. Prefixes: `Added:`, `Changed:`, `Fixed:`.
 - **`VERSION` is the single source of truth** for the release tag. It is embedded into the binary and the release workflow rejects a tag that disagrees with it.
 
 ## Quality Gate
@@ -34,4 +34,4 @@ Before declaring a task complete, run in order and confirm each exits 0:
 1. `gofmt -l .` — formatting check (must print nothing)
 2. `go vet ./...` — static analysis
 3. `go test ./...` — full test suite
-4. `npx @nilambar/flatlog@3.2.0 validate` — changelog structure (see `CHANGELOG.md`)
+4. `npx @nilambar/flatlog@3.3.0 validate` — changelog structure (see `CHANGELOG.md`)
