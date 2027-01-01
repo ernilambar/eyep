@@ -41,14 +41,14 @@ eyep -ij4               # IP-only, JSON, forced over IPv4
 
 ## Flags
 
-| Flag | Long form   | Description                          |
-| ---- | ----------- | ------------------------------------ |
-| `-i` | `--ip-only` | Print only the IP address            |
-| `-j` | `--json`    | Output raw structured JSON           |
-| `-4` | `--ipv4`    | Force IPv4 network connection        |
-| `-6` | `--ipv6`    | Force IPv6 network connection        |
-| `-h` | `--help`    | Display help message                 |
-| `-V` | `--version` | Display version information          |
+| Flag | Long form   | Description                   |
+| ---- | ----------- | ----------------------------- |
+| `-i` | `--ip-only` | Print only the IP address     |
+| `-j` | `--json`    | Output raw structured JSON    |
+| `-4` | `--ipv4`    | Force IPv4 network connection |
+| `-6` | `--ipv6`    | Force IPv6 network connection |
+| `-h` | `--help`    | Display help message          |
+| `-V` | `--version` | Display version information   |
 
 Short flags may be combined, e.g. `-ij4`.
 

@@ -24,7 +24,7 @@ Run these before opening a pull request:
 gofmt -l .                          # must print nothing
 go vet ./...
 go test ./...
-npx @nilambar/flatlog@3.3.0 validate # changelog structure
+npx @nilambar/flatlog@3.4.0 validate # changelog structure
 ```
 
 ## Conventions
@@ -45,11 +45,11 @@ Add user-facing changes to `CHANGELOG.md` with
 [flatlog](https://github.com/ernilambar/flatlog):
 
 ```sh
-npx @nilambar/flatlog@3.3.0 bullet "Added: ..."
+npx @nilambar/flatlog@3.4.0 bullet "Added: ..."
 ```
 
 Use the `Added:`, `Changed:`, and `Fixed:` prefixes. Run
-`npx @nilambar/flatlog@3.3.0 release <version>` when tagging.
+`npx @nilambar/flatlog@3.4.0 release <version>` when tagging.
 
 ## License
 
